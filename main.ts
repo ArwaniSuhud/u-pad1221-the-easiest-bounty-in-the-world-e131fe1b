@@ -18,6 +18,7 @@ function main(): void {
   if (ENTRY.trim().length === 0) fail("entry is blank");
   if (ENTRY.split(/\s+/).length !== 1) fail("entry must be exactly one word");
   if (/[^A-Za-z]/.test(ENTRY)) fail("entry must be one plain word");
+  if (/[\u0000-\u001f]/.test(ENTRY)) fail("entry has a control character");
   if (ENTRY !== ENTRY.trim()) fail("entry has stray surrounding whitespace");
 
   const arg = process.argv[2];
